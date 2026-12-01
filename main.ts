@@ -8,8 +8,15 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const PITCH =
-  "Patch Notes: you're the last bug in a live game, dodging hotfixes and rewriting the world's code to survive the next update.";
+  "Patch Notes: you're the last bug in a live game, dodging hotfixes and " +
+  "rewriting the world's code to survive the next update.";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), PITCH, "utf8");
+const ENTRY_FILE = "entry.txt";
+
+function resolveOutputDir(): string {
+  return process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+}
+
+const outputDir = resolveOutputDir();
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, ENTRY_FILE), PITCH, "utf8");
